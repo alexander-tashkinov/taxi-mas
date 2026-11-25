@@ -17,7 +17,6 @@ class TaxiState(Enum):
     IDLE = "idle"              # ledig, står still och väntar
     TO_PICKUP = "to_pickup"    # kör tom till en kund (tomkörning)
     OCCUPIED = "occupied"      # har kund i bilen
-    BROKEN = "broken"          # motorfel, ur drift (används i steg 6)
 
 
 @dataclass
@@ -48,7 +47,6 @@ class TaxiStats:
     empty_s: float = 0.0        # sekunder på väg till kund
     loaded_s: float = 0.0
     idle_s: float = 0.0
-    broken_s: float = 0.0
     trips: int = 0
 
 
@@ -59,7 +57,7 @@ class TaxiAgent(mesa.Agent):
         self.state = TaxiState.IDLE
         self.request: Request | None = None   # nuvarande kund
         self.queue: list[Request] = []         # kunder som redan är tilldelade härnäst (steg 5)
-        self.busy_until = 0                    # när nuvarande körning/reparation är klar
+        self.busy_until = 0                    # när nuvarande körning är klar
         self.stats = TaxiStats()
 
     # ---- hjälpfunktioner som strategierna använder ----
@@ -107,8 +105,6 @@ class TaxiAgent(mesa.Agent):
         if self.state == TaxiState.IDLE:
             self.stats.idle_s += dt
             return
-        if self.state == TaxiState.BROKEN:
-            self.stats.broken_s += dt
         if t < self.busy_until:
             return
 
@@ -126,8 +122,6 @@ class TaxiAgent(mesa.Agent):
             req.t_dropoff = int(self.busy_until)
             self.stats.trips += 1
             self.request = None
-            self._next_or_idle()
-        elif self.state == TaxiState.BROKEN:       # reparerad
             self._next_or_idle()
 
     def _next_or_idle(self) -> None:

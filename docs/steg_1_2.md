@@ -86,8 +86,6 @@ Varje taxi har en position (x, y), ett tillstånd, en nuvarande kund och en kö 
   IDLE  ─────────────►  TO_PICKUP  ─────────────►  OCCUPIED  ─────────────►  IDLE
    ▲                                                                           │
    └──────────────── eller direkt till nästa kund i kön ◄──────────────────────┘
-
-  BROKEN ──── reparerad ────► IDLE        (logiken för motorfel byggs i steg 6)
 ```
 
 | Tillstånd | Betydelse | Hur länge |
@@ -95,7 +93,6 @@ Varje taxi har en position (x, y), ett tillstånd, en nuvarande kund och en kö 
 | `IDLE` | Ledig, står still | Tills en strategi tilldelar en kund |
 | `TO_PICKUP` | Kör tom till kunden | Manhattan-avstånd / hastighet för aktuell timme |
 | `OCCUPIED` | Har kund i bilen | Den verkliga `trip_duration` från datan |
-| `BROKEN` | Ur drift | Bestäms i steg 6 |
 
 I varje steg kollar agenten om den nuvarande aktiviteten är klar (`busy_until`). Om den är det går agenten vidare till nästa tillstånd och flyttar sin position till upphämtnings- eller avlämningsplatsen.
 
@@ -173,6 +170,5 @@ Det här bör nämnas i rapporten:
 - **Steg 3:** närmaste lediga taxi (baslinje)
 - **Steg 4:** central dispatcher som var 30:e sekund gör en optimal tilldelning med ungersk metod (`scipy.optimize.linear_sum_assignment`)
 - **Steg 5:** auktion med Contract Net Protocol, där även bilar som snart blir lediga får buda
-- **Steg 6:** motorfel
-- **Steg 7:** mått
-- **Steg 8:** experiment och grafer
+- **Steg 6:** mått
+- **Steg 7:** experiment och grafer

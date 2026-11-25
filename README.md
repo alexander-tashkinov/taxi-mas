@@ -6,7 +6,7 @@ Vi simulerar en taxitjänst i New York med verklig resedata från en dag och jä
 2. Central dispatcher som gör en optimal tilldelning var 30:e sekund
 3. Auktion enligt Contract Net Protocol, där även taxibilar som snart är klara med en resa får buda
 
-Vi mäter väntetid, tomkörning och hur strategierna klarar störningar som motorfel.
+Vi mäter väntetid och tomkörning.
 
 ## Kom igång
 
@@ -43,6 +43,5 @@ python src/data.py
 - [ ] Steg 3: Närmaste lediga taxi
 - [ ] Steg 4: Central dispatcher (ungersk metod)
 - [ ] Steg 5: Contract Net Protocol
-- [ ] Steg 6: Motorfel
-- [ ] Steg 7: Mått
-- [ ] Steg 8: Experiment
+- [ ] Steg 6: Mått
+- [ ] Steg 7: Experiment
