@@ -33,14 +33,14 @@ python src/data.py
 | `src/data.py` | Rensning av data, val av dag, hastighetsmodell |
 | `src/model.py` | Mesa-modellen: `TaxiAgent`, `Request`, `CityModel` |
 | `src/strategies.py` | Koordinationsstrategierna |
-| `notebooks/` | Utforskning, tester och grafer |
+| `notebooks/` | Utforskning, tester och grafer (`03_steg_3_nearest.ipynb` för steg 3) |
 | `docs/steg_1_2.md` | Detaljerad beskrivning av steg 1 och 2 |
 
 ## Status
 
 - [x] Steg 1: Data
 - [x] Steg 2: Simuleringsmodell
-- [ ] Steg 3: Närmaste lediga taxi
+- [x] Steg 3: Närmaste lediga taxi
 - [ ] Steg 4: Central dispatcher (ungersk metod)
 - [ ] Steg 5: Contract Net Protocol
 - [ ] Steg 6: Mått
